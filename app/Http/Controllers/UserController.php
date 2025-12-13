@@ -14,6 +14,8 @@ class UserController extends Controller
             "contraseñalogin" => ['required'],
         ]);
 
+        dd($camposRecibidos);
+
         if ( auth()->guard()->attempt([ 'name'=>$camposRecibidos['nombrelogin'], 'password'=>$camposRecibidos["contraseñalogin"] ]) ) {
             $peticion->session()->regenerate();
             return redirect("/");
