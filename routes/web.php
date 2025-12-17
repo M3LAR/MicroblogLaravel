@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PruebaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,6 +10,8 @@ Route::get('/', function () {
         : [];
     return view('home', [ "publicaciones"=> $publicaciones ]);
 }) -> name("Inicio");
+
+Route::get('/prueba-listado', [PruebaController::class, "listar"]) -> name("Listado de prueba");
 
 Route::get('/login', function () { return view('login'); }) -> name("Iniciar sesion");
 Route::post('/login', [UserController::class, "login"]) -> name("Logica iniciar sesion");
