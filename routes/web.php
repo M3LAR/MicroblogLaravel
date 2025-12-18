@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PublicacionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,3 +16,9 @@ Route::post('/login', [UserController::class, "login"]) -> name("Logica iniciar 
 Route::get('/register', function () { return view('register'); }) -> name("Registrarse");
 Route::post('/register', [UserController::class, "register"]) -> name("Logica registrarse");
 Route::post('/logout', [UserController::class, "logout"]) -> name("Logica cerrar sesion");
+
+
+
+// Rutas de las publicaciones
+
+Route::post("/crear-publicacion",[PublicacionController::class, "crearPublicacion"]) -> name("Logica crear publicacion");

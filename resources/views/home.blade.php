@@ -13,6 +13,9 @@
     <x-header/>
 
     <main>
+        @auth
+            <x-crear-publicacion/>
+        @endauth
         <ul>
         @foreach ($publicaciones as $publicacion)
             <li>{{ $publicacion->titulo }}</li>
