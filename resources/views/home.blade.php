@@ -16,11 +16,7 @@
         @auth
             <x-crear-publicacion/>
         @endauth
-        <ul>
-        @foreach ($publicaciones as $publicacion)
-            <li>{{ $publicacion->titulo }}</li>
-        @endforeach
-        </ul>
+        <x-publicaciones :publicaciones="$publicaciones"/>
     </main>
 </body>
 </html>
