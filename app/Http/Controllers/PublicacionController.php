@@ -22,7 +22,7 @@ class PublicacionController extends Controller
         return redirect("/");
     }
 
-    public function verPublicacion(Publicacion $idPublicacion) {
+    public function mostrarPublicacion(Publicacion $idPublicacion) {
         return view("publicacion", ["publicacion"=>$idPublicacion, "usuario"=>User::find($idPublicacion->id_usuario)]);
     }
 
