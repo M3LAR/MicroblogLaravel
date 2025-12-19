@@ -42,4 +42,9 @@ class UserController extends Controller
         auth()->guard()->logout();
         return redirect("/");
     }
+
+    public function mostrar(User $idUsuario) {
+        $publicaciones =  $idUsuario->publicaciones()->latest()->get();
+        return view("usuario", ["usuario"=>$idUsuario, "publicaciones"=> $publicaciones]);
+    }
 }

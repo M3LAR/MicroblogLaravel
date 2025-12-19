@@ -25,3 +25,9 @@ Route::post("/crear-publicacion",[PublicacionController::class, "crearPublicacio
 Route::get('/publicacion/{idPublicacion}', [PublicacionController::class, "mostrarPublicacion"]) -> name("Publicacion");
 Route::patch("/publicacion/{idPublicacion}", [PublicacionController::class, "actualizar"]) -> name("Actualizar publicacion");
 Route::delete("/publicacion/{idPublicacion}", [PublicacionController::class, "eliminar"]) -> name("Eliminar publicacion");
+
+
+
+// Rutas de usuarios
+
+Route::get('/usuario/{idUsuario}', [UserController::class, "mostrar"]) -> name("Usuario");
