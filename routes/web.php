@@ -22,3 +22,6 @@ Route::post('/logout', [UserController::class, "logout"]) -> name("Logica cerrar
 // Rutas de las publicaciones
 
 Route::post("/crear-publicacion",[PublicacionController::class, "crearPublicacion"]) -> name("Logica crear publicacion");
+Route::get('/publicacion/{idPublicacion}', [PublicacionController::class, "verPublicacion"]) -> name("Publicacion");
+Route::patch("/publicacion/{idPublicacion}", [PublicacionController::class, "actualizar"]) -> name("Actualizar publicacion");
+Route::delete("/publicacion/{idPublicacion}", [PublicacionController::class, "eliminar"]) -> name("Eliminar publicacion");
