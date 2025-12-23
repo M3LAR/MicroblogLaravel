@@ -636,7 +636,7 @@ Por esto:
 APP_NAME=Laravel
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=http://localhost:8080
+APP_URL=http://localhost
 ```
 *(Además de los datos de la conexión a la DB. Si no; si tu app se intenta conectar dará fallo)*
 
