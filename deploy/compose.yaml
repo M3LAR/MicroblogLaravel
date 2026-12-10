@@ -1,0 +1,16 @@
+name: microblog-laravel
+
+services:
+  php:
+    image: ${PHP_TAG:?PHP_TAG no definido}
+    network_mode: host
+    mem_limit: 512m
+    env_file:
+      - /etc/microblog-laravel.env
+    volumes:
+      - /srv/apps/microblog-laravel:/srv/apps/microblog-laravel:ro
+      - /var/lib/microblog-laravel:/var/lib/microblog-laravel
+      - /opt/docker/microblog-laravel/www.conf:/usr/local/etc/php-fpm.d/www.conf:ro
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

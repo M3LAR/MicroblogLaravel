@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [developerJTG, master]
+  pull_request:
+    branches: [developerJTG, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-microblog-laravel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sqlite3, intl, curl, xml, zip
+          coverage: none
+
+      - name: Instalar dependencias
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Lint PHP
+        run: |
+          set -euo pipefail
+          git ls-files '*.php' | xargs -r -n1 php -l
+
+      - name: Preparar SQLite
+        run: |
+          set -euo pipefail
+          cp .env.desarrollo .env
+          sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env
+          sed -i '/^DB_HOST=/d;/^DB_PORT=/d;/^DB_DATABASE=/d;/^DB_USERNAME=/d;/^DB_PASSWORD=/d' .env
+          touch database/database.sqlite
+          php artisan key:generate
+          php artisan migrate --force
+
+      - name: Tests
+        env:
+          DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
+        run: php artisan test
+
+  docker:
+    name: Imagen PHP-FPM
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Construir imagen
+        run: docker build --pull -t microblog-laravel-php:ci .
+
+      - name: Validar extensiones
+        run: |
+          set -euo pipefail
+          docker run --rm microblog-laravel-php:ci php -m | grep -qx pdo_mysql
+          docker run --rm microblog-laravel-php:ci php -m | grep -qx mbstring
+          docker run --rm microblog-laravel-php:ci php -m | grep -qx intl
+
+      - name: Lint PHP en la imagen
+        run: |
+          docker run --rm \
+            -v "$PWD":/app \
+            -w /app \
+            microblog-laravel-php:ci \
+            sh -lc 'find app bootstrap config database routes -type f -name "*.php" -print0 | xargs -0 -r -n1 php -l'
